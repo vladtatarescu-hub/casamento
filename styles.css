@@ -1,0 +1,132 @@
+/* Layout: one long invitation, centred like the printed card; blurred floral hero, quiet paper sections, one serenity-blue band for the RSVP. Single light theme on purpose, to match the print. */
+:root {
+  --paper: #F6F4F0;
+  --paper-2: #FBFAF7;
+  --serenity: #B2CAE7;
+  --serenity-ink: #3F5D86;
+  --ink: #5B5A36;
+  --ink-soft: #7A7656;
+  --gold: #A8894A;
+  --peach: #F6C9A8;
+  --rose: #E7A3B3;
+  --orange: #EE9B5E;
+  --line: rgba(168, 137, 74, .45);
+  --display: "Cinzel", "Trajan Pro", Georgia, serif;
+  --body: "Cormorant Garamond", Garamond, Georgia, serif;
+  --script: "Pinyon Script", "Snell Roundhand", cursive;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { margin: 0; -webkit-text-size-adjust: 100%; }
+[hidden] { display: none !important; }
+img { max-width: 100%; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 1.2rem;
+  line-height: 1.6;
+}
+.wrap {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+a { color: var(--serenity-ink); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--serenity-ink); outline-offset: 3px; }
+h1, h2, h3 { font-family: var(--display); font-weight: 400; text-wrap: balance; margin: 0; }
+h2 { font-size: clamp(1.5rem, 4vw, 2rem); letter-spacing: .28em; text-align: center; }
+.eyebrow { font-family: var(--display); font-size: .82rem; letter-spacing: .3em; text-transform: uppercase; color: var(--ink-soft); text-align: center; }
+.script { font-family: var(--script); font-size: 2rem; color: var(--gold); line-height: 1.2; }
+
+/* top bar */
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: rgba(246, 244, 240, .88); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--paper); }
+.bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: .6rem; }
+.mono { font-family: var(--display); letter-spacing: .2em; font-size: 1rem; white-space: nowrap; }
+.nav { display: flex; gap: 1.2rem; flex-wrap: wrap; font-family: var(--display); font-size: .74rem; letter-spacing: .2em; text-transform: uppercase; }
+.nav a { color: var(--ink); text-decoration: none; }
+.nav a:hover { color: var(--serenity-ink); }
+.lang { display: flex; border: 1px solid var(--line); border-radius: 99px; overflow: hidden; }
+.lang button { font-family: var(--display); font-size: .72rem; letter-spacing: .15em; background: none; border: 0; padding: .3rem .7rem; color: var(--ink); cursor: pointer; }
+.lang button[aria-pressed="true"] { background: var(--serenity); color: var(--ink); }
+@media (max-width: 760px) { .nav { display: none; } }
+
+/* hero: the blurred ranunculus of the printed card */
+.hero { position: relative; overflow: hidden; text-align: center; background: #F8E6D6; }
+.hero::before {
+  content: ""; position: absolute; inset: -20%;
+  background:
+    radial-gradient(28% 22% at 42% 8%, var(--rose), transparent 70%),
+    radial-gradient(26% 30% at 88% 34%, var(--orange), transparent 70%),
+    radial-gradient(40% 40% at 10% 60%, var(--peach), transparent 75%),
+    radial-gradient(35% 30% at 70% 95%, #F9D9B3, transparent 75%),
+    radial-gradient(30% 30% at 20% 100%, #F5D0D4, transparent 75%);
+  filter: blur(40px);
+}
+.hero .wrap { position: relative; padding-block: clamp(4rem, 12vw, 8rem); display: grid; gap: 1.6rem; justify-items: center; }
+.names { font-size: clamp(2.8rem, 10vw, 5rem); letter-spacing: .22em; line-height: 1.1; color: var(--ink); }
+.names .amp { display: block; font-size: .55em; letter-spacing: 0; margin-block: .2rem; }
+.date {
+  display: grid; grid-template-columns: auto auto auto; align-items: center; gap: 1.2rem;
+  font-family: var(--display); color: var(--gold);
+}
+.date .side { border-block: 1px solid var(--gold); padding-block: .3rem; font-size: clamp(.8rem, 2.6vw, 1rem); letter-spacing: .1em; min-width: 6.5rem; }
+.date .day { font-size: clamp(3rem, 9vw, 4.5rem); line-height: 1; }
+.date .month { grid-column: 1 / -1; font-size: 1rem; letter-spacing: .12em; margin-top: -.6rem; }
+.countdown { display: flex; gap: clamp(1rem, 4vw, 2.5rem); justify-content: center; font-variant-numeric: tabular-nums; }
+.countdown div { display: grid; }
+.countdown b { font-family: var(--display); font-weight: 400; font-size: 1.8rem; }
+.countdown span { font-size: .85rem; letter-spacing: .2em; text-transform: uppercase; color: var(--ink-soft); }
+.btn {
+  display: inline-block; font-family: var(--display); font-size: .82rem; letter-spacing: .25em; text-transform: uppercase;
+  color: var(--ink); background: var(--serenity); border: 1px solid var(--serenity); padding: .85rem 1.8rem; text-decoration: none; cursor: pointer;
+}
+.btn:hover { background: var(--paper-2); }
+
+/* sections */
+section.block { padding-block: clamp(3.5rem, 9vw, 6rem); }
+section.block + section.block { border-top: 1px solid var(--line); }
+.head { display: grid; gap: .6rem; justify-items: center; margin-bottom: 2.5rem; }
+.head p { margin: 0; max-width: 34rem; text-align: center; color: var(--ink-soft); }
+.rule { width: 4rem; height: 1px; background: var(--gold); }
+
+.programme { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 2rem; }
+.event { display: grid; gap: .5rem; text-align: center; padding: 2rem 1.5rem; background: var(--paper-2); border: 1px solid var(--line); min-width: 0; }
+.event .time { font-family: var(--display); font-size: 2.2rem; color: var(--gold); font-variant-numeric: tabular-nums; }
+.event h3 { font-size: 1.05rem; letter-spacing: .22em; }
+.event p { margin: 0; }
+.event .where { font-style: italic; }
+.event a { font-family: var(--display); font-size: .75rem; letter-spacing: .2em; text-transform: uppercase; }
+.note { text-align: center; margin: 2rem auto 0; max-width: 36rem; color: var(--ink-soft); }
+
+.story { max-width: 38rem; margin: 0 auto; text-align: center; }
+.story .tbd { border: 1px dashed var(--line); padding: 1.2rem; color: var(--ink-soft); font-style: italic; }
+
+.travel { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 2.5rem; }
+.travel div { min-width: 0; }
+.travel h3 { font-size: .95rem; letter-spacing: .2em; margin-bottom: .5rem; color: var(--serenity-ink); }
+.travel p { margin: 0; }
+
+/* RSVP band */
+.rsvp { background: var(--serenity); }
+.rsvp .wrap { padding-block: clamp(3.5rem, 9vw, 6rem); display: grid; gap: 1.4rem; justify-items: center; text-align: center; }
+.rsvp h2 { color: var(--ink); }
+.rsvp .deadline { font-family: var(--display); letter-spacing: .15em; font-size: .9rem; }
+.rsvp .btn { background: var(--ink); color: var(--paper-2); border-color: var(--ink); }
+.rsvp .btn:hover { background: var(--paper-2); color: var(--ink); }
+.rsvp small { color: var(--ink); opacity: .8; max-width: 30rem; }
+
+.faq { max-width: 42rem; margin: 0 auto; display: grid; gap: .8rem; }
+.faq details { border-bottom: 1px solid var(--line); padding-block: .6rem; }
+.faq summary { cursor: pointer; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 1rem; }
+.faq summary::after { content: "+"; font-family: var(--display); color: var(--gold); }
+.faq details[open] summary::after { content: "–"; }
+.faq p { margin: .5rem 0 0; color: var(--ink-soft); }
+
+footer { text-align: center; padding-block: 3rem; border-top: 1px solid var(--line); }
+footer .script { font-size: 2.4rem; }
+footer p { margin: .3rem 0 0; font-family: var(--display); font-size: .8rem; letter-spacing: .25em; color: var(--ink-soft); }
