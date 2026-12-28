@@ -1,0 +1,7 @@
+# Atualiza as ações do GitHub uma vez por mês (o site não tem outras dependências).
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
