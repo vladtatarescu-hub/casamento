@@ -5,8 +5,10 @@
   --serenity: #B2CAE7;
   --serenity-ink: #3F5D86;
   --ink: #5B5A36;
-  --ink-soft: #7A7656;
+  --ink-soft: #6C6849;
+  --ink-deep: #4B4A2B; /* text on the serenity blue */
   --gold: #A8894A;
+  --gold-ink: #755A25; /* gold for small text: 4.5:1 or more on the hero and on paper */
   --peach: #F6C9A8;
   --rose: #E7A3B3;
   --orange: #EE9B5E;
@@ -52,7 +54,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .nav a:hover { color: var(--serenity-ink); }
 .lang { display: flex; border: 1px solid var(--line); border-radius: 99px; overflow: hidden; }
 .lang button { font-family: var(--display); font-size: .72rem; letter-spacing: .15em; background: none; border: 0; padding: .3rem .7rem; color: var(--ink); cursor: pointer; }
-.lang button[aria-pressed="true"] { background: var(--serenity); color: var(--ink); }
+.lang button[aria-pressed="true"] { background: var(--serenity); color: var(--ink-deep); }
 @media (max-width: 760px) { .nav { display: none; } }
 
 /* hero: the blurred ranunculus of the printed card */
@@ -67,12 +69,13 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     radial-gradient(30% 30% at 20% 100%, #F5D0D4, transparent 75%);
   filter: blur(40px);
 }
+.hero .eyebrow, .hero .countdown span { color: var(--ink); }
 .hero .wrap { position: relative; padding-block: clamp(4rem, 12vw, 8rem); display: grid; gap: 1.6rem; justify-items: center; }
 .names { font-size: clamp(2.8rem, 10vw, 5rem); letter-spacing: .22em; line-height: 1.1; color: var(--ink); }
 .names .amp { display: block; font-size: .55em; letter-spacing: 0; margin-block: .2rem; }
 .date {
   display: grid; grid-template-columns: auto auto auto; align-items: center; gap: 1.2rem;
-  font-family: var(--display); color: var(--gold);
+  font-family: var(--display); color: var(--gold-ink);
 }
 .date .side { border-block: 1px solid var(--gold); padding-block: .3rem; font-size: clamp(.8rem, 2.6vw, 1rem); letter-spacing: .1em; min-width: 6.5rem; }
 .date .day { font-size: clamp(3rem, 9vw, 4.5rem); line-height: 1; }
@@ -83,7 +86,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .countdown span { font-size: .85rem; letter-spacing: .2em; text-transform: uppercase; color: var(--ink-soft); }
 .btn {
   display: inline-block; font-family: var(--display); font-size: .82rem; letter-spacing: .25em; text-transform: uppercase;
-  color: var(--ink); background: var(--serenity); border: 1px solid var(--serenity); padding: .85rem 1.8rem; text-decoration: none; cursor: pointer;
+  color: var(--ink-deep); background: var(--serenity); border: 1px solid var(--serenity); padding: .85rem 1.8rem; text-decoration: none; cursor: pointer;
 }
 .btn:hover { background: var(--paper-2); }
 
@@ -112,13 +115,14 @@ section.block + section.block { border-top: 1px solid var(--line); }
 .travel p { margin: 0; }
 
 /* RSVP band */
-.rsvp { background: var(--serenity); }
+.rsvp { background: var(--serenity); color: var(--ink-deep); }
+.rsvp .eyebrow { color: var(--ink-deep); }
 .rsvp .wrap { padding-block: clamp(3.5rem, 9vw, 6rem); display: grid; gap: 1.4rem; justify-items: center; text-align: center; }
-.rsvp h2 { color: var(--ink); }
+.rsvp h2 { color: var(--ink-deep); }
 .rsvp .deadline { font-family: var(--display); letter-spacing: .15em; font-size: .9rem; }
 .rsvp .btn { background: var(--ink); color: var(--paper-2); border-color: var(--ink); }
 .rsvp .btn:hover { background: var(--paper-2); color: var(--ink); }
-.rsvp small { color: var(--ink); opacity: .8; max-width: 30rem; }
+.rsvp small { color: var(--ink-deep); max-width: 30rem; }
 
 .faq { max-width: 42rem; margin: 0 auto; display: grid; gap: .8rem; }
 .faq details { border-bottom: 1px solid var(--line); padding-block: .6rem; }

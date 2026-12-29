@@ -1,6 +1,7 @@
 (function () {
   var T = {
     pt: {
+      navLabel: "Secções", langLabel: "Língua", dateLabel: "Domingo, 12 de setembro de 2027, às 12h30",
       navDay: "O dia", navStory: "A nossa história", navTravel: "Viagem", navRsvp: "Confirmar", navFaq: "Perguntas",
       kindly: "Temos o prazer de vos convidar<br>para o casamento de",
       sunday: "Domingo", at: "Às 12:30h", month: "Setembro 2027",
@@ -24,6 +25,7 @@
       q5: "Há estacionamento?", a5: "Sim, junto à igreja e na quinta."
     },
     ro: {
+      navLabel: "Secțiuni", langLabel: "Limba", dateLabel: "Duminică, 12 septembrie 2027, ora 12:30",
       navDay: "Ziua", navStory: "Povestea noastră", navTravel: "Călătorie", navRsvp: "Confirmare", navFaq: "Întrebări",
       kindly: "Avem bucuria să vă invităm<br>la nunta lui",
       sunday: "Duminică", at: "Ora 12:30", month: "Septembrie 2027",
@@ -61,6 +63,10 @@
     document.querySelectorAll("[data-t]").forEach(function (el) {
       var v = t[el.getAttribute("data-t")];
       if (typeof v === "string") el.innerHTML = v;
+    });
+    document.querySelectorAll("[data-t-label]").forEach(function (el) {
+      var v = t[el.getAttribute("data-t-label")];
+      if (typeof v === "string") el.setAttribute("aria-label", v);
     });
     document.getElementById("lang-pt").setAttribute("aria-pressed", lang === "pt");
     document.getElementById("lang-ro").setAttribute("aria-pressed", lang === "ro");
